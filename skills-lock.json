@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "skills": {
+    "ia-context-sync": {
+      "source": "cristianm-developer/ia-context-sync",
+      "sourceType": "github",
+      "computedHash": "4e595ec94d89bbbe22886ad176a61410a5bdf248e6699f858e92900432ab57a5"
+    }
+  }
+}

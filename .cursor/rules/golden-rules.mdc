@@ -1,0 +1,74 @@
+---
+description: Golden rules del proyecto - referencia ui-raw, customización, Tailwind, Storybook, tests y documentación
+alwaysApply: true
+---
+
+# Golden Rules
+
+Estas reglas son obligatorias en todo el proyecto.
+
+## 0. Referencia de implementación (ui-raw)
+
+- **Origen de la lógica y la API:** Toda la implementación del flujo de importación (hooks, estados, acciones, prop-getters, contrato DOM) sigue la **API pública de @cristianm/react-import-sheet-ui-raw**.
+- **Documento de referencia:** [ai-context.md de react-import-sheet-ui-raw](https://github.com/cristianm-developer/react-import-sheet-ui-raw/blob/main/ai-context.md).
+- **Uso obligatorio:** Al implementar o modificar cualquier parte del importer (file picker, mapeo, progreso, tabla, paginación, export, persistencia, etc.):
+  - Consultar el ai-context de ui-raw para nombres de hooks/wrappers, retornos (estado, acciones, getters) y ejemplos.
+  - Respetar el contrato DOM (roles, `aria-*`, `data-*`) que describen los getters (getCellProps, getRootProps, etc.).
+  - Esta lib solo añade presentación (Tailwind) sobre esos hooks; no reimplementar lógica de negocio.
+- **Architecture.md** del repo contiene la misma referencia y el mapeo de capas raw → Tailwind; mantenerlo alineado.
+
+## 1. Customización del usuario
+
+- Prioridad: el usuario debe poder customizar todo.
+- Cada componente debe exponer:
+  - **className** (y/o **classes** por parte si aplica) para Tailwind.
+  - **style** para estilos inline cuando haga falta.
+- Forzar la exposición en **Tailwind**: props que permitan sobrescribir clases (ej. `className`, `slotClass`, `containerClass`).
+- Exponer un **ref** que apunte al elemento contenedor principal (root) del componente.
+
+```tsx
+// Ejemplo de interfaz mínima
+interface ComponentProps {
+  className?: string;
+  style?: React.CSSProperties;
+  ref?: React.Ref<HTMLDivElement>;
+  // ... resto de props
+}
+```
+
+## 2. Identificación en el DOM
+
+- Todo elemento HTML creado debe tener una **clase bien definida** y estable para poder localizarlo en el DOM (testing, scripts, inspección).
+- Evitar clases genéricas o solo dinámicas; incluir un prefijo o nombre semántico (ej. `ris-button`, `ris-dialog-overlay`).
+
+## 3. Storybook
+
+- Todo componente tiene **stories** en Storybook.
+- Las stories muestran cómo se testean y cómo se ven.
+- Definir **props/variantes** del componente en las stories para probar todas las variantes visuales y de comportamiento.
+- **Documentación embebida:** Cada story debe incluir documentación integrada que explique:
+  - **Qué es el componente:** propósito y cuándo usarlo.
+  - **Cómo usarlo:** ejemplos mínimos, props relevantes y casos de uso.
+  - Usar la documentación nativa de Storybook (descripción del meta, bloques de documentación en la story, o addon Docs) para que la documentación sea visible en la UI de Storybook.
+
+## 4. Tests con Vitest
+
+- Todo componente tiene **tests en Vitest** junto al código.
+- **Cobertura mínima: 90%.**
+
+## 5. Tema y estilos
+
+- **No hardcodear colores** ni valores de diseño.
+- Usar **solo lo que ofrece el tema por defecto de Tailwind** (colores, espaciado, tipografía del theme).
+
+## 6. README en el root
+
+- Mantener el **README del root sincronizado** con:
+  - Features actuales.
+  - Forma simplificada de implementación.
+  - Referencia a ejemplos de cómo implementar.
+
+## 7. Comentarios
+
+- Comentarios en código **solo cuando el contexto sea importante para la IA**.
+- No usar comentarios para explicar a usuarios finales; usar documentación en **.md** cuando haga falta.
