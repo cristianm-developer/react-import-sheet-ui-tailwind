@@ -111,6 +111,7 @@ src/
 - **Responsabilidad:** Punto de entrada que el usuario final importa. Configura `RawImporterRoot` (layout, engine, persist, stages, etc.) y renderiza `RawImporterWorkflow` pasando los componentes estilizados como slots.
 - **Props:** Las mismas que `useRawImporterRoot` (layout, engine, persist, persistKey, fuzzyMatch, editingEnabled, stages, autoApplyMappingWhenMismatchesAtMost, showErrorWhenMismatchesAbove) más:
   - **Slots opcionales:** `renderIdle?`, `renderMapping?`, `renderProcess?`, `renderResult?`, `renderError?` para que el usuario reemplace cualquier fase.
+  - **Labels/idioma:** opcionalmente `labels?` (ej. `{ import?: string; abort?: string; ... }`) para que el usuario defina los textos visibles sin hardcodear; se pasan a los steps/parts que los usen.
   - **className?, style?, ref** (Golden Rules).
 - **Comportamiento:** Si no se pasa un slot, se usa el step por defecto (IdleStep, MappingStep, etc.). Así se mantiene “llave en mano” con opción de reemplazo total por fase.
 - **Contrato DOM:** Contenedor con clase estable, ej. `ris-tailwind-importer`.
@@ -166,7 +167,7 @@ export function cn(...inputs: ClassValue[]) {
 
 - **FilePicker:** getRootProps + getInputProps; estados isDragging. Clases `ris-file-picker`, `ris-file-picker-root`.
 - **MappingTable / MappingRow:** Tabla de cabecera original + select por fila; MappingSuggest como badge opcional. Clases `ris-mapping-table`, `ris-mapping-row`.
-- **ImportActionButton:** disabled + runImport. Clase `ris-import-action-button`.
+- **ImportActionButton:** disabled + runImport. **Label configurable** (prop ej. `label?: string`), sin hardcodear "Import"/"Importar". Clase `ris-import-action-button`.
 - **ProgressDisplay:** progressRef / onProgress; barra y texto. Clase `ris-progress-display`.
 - **AbortButton:** abort(). Clase `ris-abort-button`.
 - **DataGrid:** Tabla virtualizable; cabeceras + filas con GridCell. Clase `ris-data-grid`.
@@ -186,14 +187,26 @@ Todos los parts exponen **className, style, ref** y, donde aplique, **classes** 
 
 ---
 
-## 6. Tema y estilos (Golden Rules)
+## 6. Labels e idioma (no hardcodear texto)
+
+- **Condición:** El usuario debe poder customizar todo texto orientado a idioma; no hardcodear etiquetas como "Import" / "Importar" ni otros strings visibles.
+- **Alcance:** Cualquier part o step que muestre texto al usuario (p. ej. botón de acción principal, placeholders, mensajes) debe aceptar el texto por prop (o slot) en lugar de valor fijo.
+- **Implementación en React:** Mantenerlo natural y fácil:
+  - Props de tipo `string` opcionales con valor por defecto razonable (ej. `importButtonLabel?: string` con default `"Import"`) para retrocompatibilidad y uso sin config.
+  - Donde haya varios textos, un objeto opcional (ej. `labels?: { import?: string; abort?: string; ... }`) que el usuario pueda sobrescribir parcialmente.
+  - Los componentes que rendericen ese texto (p. ej. `ImportActionButton`) recibirán la prop y la mostrarán; el orquestador (`TailwindImporter`) podrá exponer esas props y pasarlas a los steps/parts.
+- **Ejemplo de uso:** `<ImportActionButton label="Importar" />` o `<TailwindImporter labels={{ import: "Importar" }} />` para que el flujo se vea en el idioma elegido sin tocar código interno.
+
+---
+
+## 7. Tema y estilos (Golden Rules)
 
 - No hardcodear colores; usar **solo utilidades y colores del theme por defecto de Tailwind** (ej. `red-50`, `red-700`, `slate-100`, `blue-500`, o variables de tema si el proyecto las define).
 - En GridCell (y en general), preferir nombres semánticos del theme (ej. `ring-red-200` para error) en lugar de hex o colores custom hasta que el tema los exponga.
 
 ---
 
-## 7. Checklist del Step 02 (solo plan)
+## 8. Checklist del Step 02 (solo plan)
 
 - [x] Documento step-02-components-plan.md revisado y alineado con ai-context Raw (ver §0).
 - [ ] Estructura de carpetas `src/components/ui`, `src/components/importer/steps`, `src/components/importer/parts`, `src/utils` definida.
@@ -203,5 +216,6 @@ Todos los parts exponen **className, style, ref** y, donde aplique, **classes** 
 - [ ] MappingStep y resto de steps descritos con hooks Raw que consumen.
 - [ ] Parts listados con responsabilidad y clases DOM `ris-*`.
 - [ ] Principio de slots y atomicidad documentado.
+- [ ] Labels/idioma: condición documentada (§6); sin hardcodear "Import"/"Importar"; usuario puede elegir textos vía props/labels; orquestador y parts (ej. ImportActionButton) especificados para ello.
 
 **Siguiente paso:** Step 03 — Implementación (por ejemplo: utils/cn, ui base, luego orquestador y steps/parts).

@@ -33,6 +33,12 @@ Esta librería es la **capa de presentación con Tailwind** sobre **@cristianm/r
 
 ---
 
+## Retrocompatibilidad
+
+Valoramos la **retrocompatibilidad**. Cada actualización debe mantener la compatibilidad con features y APIs anteriores; las implementaciones antiguas no deben ser alteradas por defecto. Si una feature nueva añade algo, el workflow anterior se mantiene y la nueva se expone bajo **parámetros, flags u opciones** que permitan integrarla de forma voluntaria (opt-in), sin perjudicar el comportamiento previo.
+
+---
+
 ## Pilares / Categorías
 
 | Capa | En ui-raw (referencia) | En esta lib (Tailwind) |

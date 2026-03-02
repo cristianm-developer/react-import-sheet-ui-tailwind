@@ -177,4 +177,11 @@ npm publish
 
 ---
 
+## 8. .gitignore
+
+- **Excluir:** `node_modules/`, `dist/`, `coverage/`, `.storybook-static/`, archivos de entorno (`.env*`), logs y cache.
+- **Incluir (no ignorar):** `.agents/` y `.cursor/` se suben al repositorio para mantener reglas, skills y documentación de contexto versionados.
+
+---
+
 **Siguiente paso:** Step 02 (a definir según tu flujo de constructions).

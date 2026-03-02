@@ -1,5 +1,5 @@
 ---
-description: Golden rules del proyecto - referencia ui-raw, customización, Tailwind, Storybook, tests y documentación
+description: Golden rules del proyecto - referencia ui-raw, customización, retrocompatibilidad, código en inglés, Tailwind, Storybook, tests y documentación
 alwaysApply: true
 ---
 
@@ -72,3 +72,15 @@ interface ComponentProps {
 
 - Comentarios en código **solo cuando el contexto sea importante para la IA**.
 - No usar comentarios para explicar a usuarios finales; usar documentación en **.md** cuando haga falta.
+
+## 8. Retrocompatibilidad
+
+- Valoramos la **retrocompatibilidad**: cada actualización debe mantener la compatibilidad con features y APIs anteriores.
+- Las implementaciones existentes no deben verse alteradas por defecto; el comportamiento anterior se preserva siempre.
+- Si una feature nueva añade funcionalidad: mantener el workflow anterior y exponer la nueva bajo **parámetros, flags u opciones** que permitan integrarla de forma voluntaria (opt-in).
+- En resumen: no perjudicar el comportamiento anterior; nuevas capacidades = integración voluntaria o bajo parámetro, sin romper usos actuales.
+
+## 9. Código en inglés
+
+- El **código fuente** debe ir siempre en **inglés**: nombres de variables, funciones, tipos, constantes, comentarios en código, mensajes de commit, nombres de archivos y de tests.
+- La documentación para usuarios (README, .md del repo, descripciones en Storybook) puede estar en español o inglés según el público; el código en sí permanece en inglés.
