@@ -1,0 +1,48 @@
+# Implementation Reference Repositories
+
+## Base repositories
+
+This Tailwind UI library is built on two external repositories; they are the **canonical reference** for implementation:
+
+1. **@cristianm/react-import-sheet-ui-raw** — **Base for our implementation.** Consumption guide, public API, hooks, UI contracts, and architecture. Our behavior and API surface must align with this reference.
+2. **@cristianm/react-import-sheet-headless** — **Engine.** Validators, sanitizers, transformers, pipeline, and implementation guide. Controller references (validators/sanitizers/transformers) and core contracts come from here.
+
+When implementing this Tailwind UI library, use these two repositories as the **single reference** for:
+- API surface and public hooks
+- Data contracts and types
+- Controller references (validators, sanitizers, transformers)
+- Consumption patterns and architecture
+
+---
+
+## Canonical URLs
+
+### UI Raw (consumption / API reference)
+
+- **AI context (consumption guide):**  
+  https://github.com/cristianm-developer/react-import-sheet-ui-raw/blob/main/ai-context.md
+- **Architecture:**  
+  https://github.com/cristianm-developer/react-import-sheet-ui-raw/blob/main/.cursor/Architecture.md
+
+### Headless (engine: validators, sanitizers, transformers)
+
+- **AI context (implementation guide):**  
+  https://github.com/cristianm-developer/react-import-sheet-headless/blob/main/ai-context.md
+- **Architecture:**  
+  https://github.com/cristianm-developer/react-import-sheet-headless/blob/main/.cursor/docs/Architecture.md
+- **Validators:**  
+  https://github.com/cristianm-developer/react-import-sheet-headless/blob/main/docs/validators.md
+- **Sanitizers:**  
+  https://github.com/cristianm-developer/react-import-sheet-headless/blob/main/docs/sanitizers.md
+- **Transformers:**  
+  https://github.com/cristianm-developer/react-import-sheet-headless/blob/main/docs/transformers.md
+
+---
+
+## Agent instruction
+
+When implementing or extending this Tailwind UI library:
+
+- **Resolve API, hooks, and data contracts** from UI Raw (ai-context and Architecture) and Headless (ai-context and Architecture).
+- **Resolve controller references** (validators, sanitizers, transformers) from the Headless docs (validators.md, sanitizers.md, transformers.md) and Headless ai-context/Architecture.
+- Do **not** rely on local assumptions; treat the linked documents as the canonical source for behavior and contracts.

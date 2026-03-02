@@ -1,58 +1,46 @@
 # @cristianm/react-import-sheet-ui-tailwind
 
-Capa de UI con **Tailwind CSS** sobre [@cristianm/react-import-sheet-ui-raw](https://github.com/cristianm-developer/react-import-sheet-ui-raw). Ofrece componentes estilizados del flujo de importación (idle → mapping → process → result), manteniendo el patrón hooks-first y permitiendo uso “llave en mano” o composición granular.
+UI components for sheet/Excel/CSV import with Tailwind CSS.
 
-## Referencia de implementación (IA y desarrolladores)
+## Requirements
 
-**Toda la lógica y la API del flujo de importación provienen de la librería headless.** Esta lib solo añade presentación (Tailwind).
+- Node.js 20.19+, 22.19+ or 24+
+- npm 10+
 
-- **Documento de referencia:** [ai-context.md — react-import-sheet-ui-raw](https://github.com/cristianm-developer/react-import-sheet-ui-raw/blob/main/ai-context.md)  
-  Contiene la guía de consumo, hooks, wrappers y contrato DOM. **Usar siempre esta referencia** para implementar o extender componentes correctamente.
-
-## Instalación
+## Install
 
 ```bash
-npm install @cristianm/react-import-sheet-ui-tailwind @cristianm/react-import-sheet-ui-raw react react-dom
+npm install @cristianm/react-import-sheet-ui-tailwind
 ```
 
-## Uso (cuando esté implementado)
-
-```tsx
-import { TailwindImporter } from "@cristianm/react-import-sheet-ui-tailwind";
-// Uso del orquestador con estilos Tailwind
-```
+Consumers need React 18+ and Tailwind CSS available (or include the library CSS in their build).
 
 ## Scripts
 
-| Script | Descripción |
-|--------|-------------|
-| `npm run build` | Build con tsup (CJS + ESM en `dist/`) |
-| `npm run dev` | Build en watch |
-| `npm run lint` | ESLint sobre `src` |
-| `npm run format` | Prettier sobre `src` |
-| `npm run test` | Vitest (watch) |
-| `npm run test:run` | Vitest una sola vez |
-| `npm run storybook` | Storybook en puerto 6006 |
-| `npm run commit` | Commit con Commitizen (Conventional Commits) |
+| Script            | Command                 | Description                                   |
+| ----------------- | ----------------------- | --------------------------------------------- |
+| `build`           | `tsup`                  | Build library (CJS + ESM + types)             |
+| `lint`            | `eslint .`              | Run ESLint                                    |
+| `lint:fix`        | `eslint . --fix`        | ESLint with auto-fix                          |
+| `format`          | `prettier --write .`    | Format code with Prettier                     |
+| `format:check`    | `prettier --check .`    | Check format (CI / pre-commit)                |
+| `test`            | `vitest`                | Run tests in watch mode                       |
+| `test:run`        | `vitest run`            | Run tests once (CI / pre-commit)              |
+| `storybook`       | `storybook dev -p 6006` | Storybook 10 (development)                    |
+| `build-storybook` | `storybook build`       | Build Storybook (static)                      |
+| `commit`          | `cz`                    | Commit with Commitizen (Conventional Commits) |
+| `prepare`         | `husky`                 | Install Husky hooks (postinstall)             |
 
-## Estructura
+Before each commit, Husky runs: `lint`, `format:check`, `test:run`.
 
-- `src/` — Código fuente (componentes ui, importer, hooks, utils).
-- `stories/` — Stories de Storybook (en root).
-- Tests co-ubicados: `*.test.tsx` / `*.test.ts` junto al archivo fuente.
+## Publish
 
-## Publicación npm
-
-El paquete está preparado para publicar en npm como **público** (ver Step 01, sección 7). Requisitos:
-
-- `repository`, `homepage`, `bugs`, `keywords`, `license`, `author` y `publishConfig.access: "public"` en `package.json`.
-- `prepublishOnly` ejecuta tests y build antes de cada `npm publish`.
+To publish under the `@cristianm` scope (public):
 
 ```bash
-npm publish
+npm publish --access public
 ```
 
-## Documentación del proyecto
+## License
 
-- [Architecture.md](./Architecture.md) — Visión, capas, flujo, Construction Steps.
-- [ia-context.md](./ia-context.md) — Resumen para IA (API, contratos, estado).
+MIT

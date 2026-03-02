@@ -1,1 +1,0 @@
-{"name":"ia-context-sync","description":"Mantiene actualizados architecture.md, devlog.md, history.md y ai-context.md (ia-context). Aplica la Golden Rule de sincronización de documentación de contexto al final de cada tarea.","files":[{"path":".cursor/rules/ia-context-sync.mdc","source":"rules.md"}],"commands":{}}

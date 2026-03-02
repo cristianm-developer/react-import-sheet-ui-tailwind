@@ -1,0 +1,18 @@
+# Tests alongside source files
+
+## Regla
+
+Los tests **no** van en una carpeta `__tests__`. Van **junto al archivo** que testean, en la misma carpeta.
+
+- **Nombre del test:** `*.test.ts` o `*.test.tsx`, mismo nombre base que el archivo bajo test.
+- **Ejemplo:** para `src/components/Button.tsx` el test es `src/components/Button.test.tsx`; para `src/hooks/useFoo.ts` el test es `src/hooks/useFoo.test.ts`.
+
+## Setup global
+
+El setup global de Vitest (p. ej. `@testing-library/jest-dom`) se mantiene en un único archivo referenciado en `vite.config.ts` (`test.setupFiles`), por ejemplo `src/test-setup.ts`.
+
+## Consecuencias
+
+- Al crear o mover un archivo de código, el test correspondiente va en la misma carpeta con sufijo `.test.ts` / `.test.tsx`.
+- No crear carpetas `__tests__` para tests unitarios.
+- La skill `vitest-unit-tests` y el subagente `vitest-feature-tests` deben aplicar esta convención al generar o actualizar tests.

@@ -1,6 +1,6 @@
 /**
  * @cristianm/react-import-sheet-ui-tailwind
- * Tailwind UI layer over @cristianm/react-import-sheet-ui-raw
+ * UI for sheet/Excel/CSV import with Tailwind CSS.
  */
 
-export {}; // placeholder until components are implemented
+export {};

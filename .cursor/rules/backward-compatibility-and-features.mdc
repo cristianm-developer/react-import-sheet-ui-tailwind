@@ -1,0 +1,39 @@
+---
+description: Maintain backward compatibility and add new features only when the user requests them
+alwaysApply: true
+---
+
+# Backward Compatibility and Optional Features
+
+## Principles
+
+1. **Backward compatibility**: Existing behavior, APIs, and workflows must remain valid. Do not break previous features or change contracts (props, hooks, types) in a way that breaks current usage.
+2. **Preserve workflow**: Do not alter the existing flow (steps, order, defaults) unless the user explicitly asks for it.
+3. **New features on request only**: Add new capabilities or options only when the user asks for them. Do not introduce extra features "by default" or assume the user wants more than what was requested.
+
+## In practice
+
+- **APIs / hooks**: Prefer adding optional parameters or new exports over changing or removing existing ones. Deprecate before removing.
+- **Defaults**: Do not change default values or behavior of existing options.
+- **Refactors**: When refactoring, keep the same public surface and behavior unless the user asks for a change.
+- **Scope**: Implement exactly what was asked; avoid scope creep (e.g. extra validators, UI tweaks, or new steps without explicit request).
+
+## Examples
+
+```typescript
+// ❌ BAD — changing existing signature
+function parseFile(file: File, options: { strict: boolean }) {}
+
+// ✅ GOOD — new option is additive and optional
+function parseFile(file: File, options?: { strict?: boolean }) {}
+```
+
+```typescript
+// ❌ BAD — adding a "helpful" feature the user did not ask for
+// User asked: "fix the validation error"
+// Agent also adds: new telemetry, new UI panel, new config option
+
+// ✅ GOOD — fix only what was requested, keep the rest unchanged
+```
+
+When in doubt: keep existing behavior, add only when requested, document any intentional breaking change.

@@ -1,0 +1,39 @@
+---
+description: All code must be written in English (identifiers, comments, user-facing strings in code)
+globs: "**/*.{ts,tsx,js,jsx,css,md}"
+alwaysApply: false
+---
+
+# Code in English
+
+All source code and code-related content must be written in **English**.
+
+## Applies to
+
+- **Identifiers**: variable names, function names, types, components, file names under `src/`.
+- **Comments and JSDoc**: explanations, TODOs, docblocks.
+- **User-facing strings in code**: labels, placeholders, error messages, unless they are explicitly for localization.
+
+## Examples
+
+```typescript
+// ❌ BAD
+const nombreUsuario = "John";
+// Obtener datos del servidor
+function obtenerDatos() {}
+
+// ✅ GOOD
+const userName = "John";
+// Fetch data from server
+function fetchData() {}
+```
+
+```tsx
+// ❌ BAD
+<button>Enviar</button>
+
+// ✅ GOOD
+<button>Submit</button>
+```
+
+Exception: translation keys (e.g. `t('common.submit')`) or locale-specific content are fine as-is.
