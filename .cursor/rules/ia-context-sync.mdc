@@ -8,8 +8,8 @@ alwaysApply: true
 
 ## Regla absoluta (documentación de contexto)
 
-- **Regla absoluta:** Los documentos **Architecture.md**, **devlog.md**, **history.md** e **ia-context.md** deben mantenerse actualizados. Es **obligatorio** aplicarlo en **todas** las tareas; no es opcional.
-- **Cierre de tarea:** No dar por completada ninguna implementación o proceso sin haber ejecutado la fase de documentación. La tarea queda **cerrada solo cuando los cuatro documentos están sincronizados** con los cambios realizados.
+- **Regla absoluta:** Los documentos **Architecture.md**, **devlog.md**, **history.md**, **ia-context.md** y **README.md** deben mantenerse actualizados. Es **obligatorio** aplicarlo en **todas** las tareas; no es opcional.
+- **Cierre de tarea:** No dar por completada ninguna implementación o proceso sin haber ejecutado la fase de documentación. La tarea queda **cerrada solo cuando los cinco documentos están sincronizados** con los cambios realizados.
 - **Referencia detallada:** `.agents/skills/ia-context-sync` (SKILL.md y reglas asociadas).
 
 El agente **DEBE** usar los archivos de contexto como referencia y mantenerlos sincronizados.
@@ -20,10 +20,11 @@ El agente **DEBE** usar los archivos de contexto como referencia y mantenerlos s
 - **Devlog:** `devlog.md` o `.cursor/devlog.md` — diario cronológico: qué se hizo, archivos tocados, bloqueos, próximos pasos. Entrada: `### YYYY-MM-DD`, Qué, Archivos, Notas.
 - **History:** `history.md` o `.cursor/history.md` (o `CHANGELOG.md`) — decisiones técnicas e implementación (ADRs): título, fecha, estado, contexto, decisión, consecuencias.
 - **IA context:** `ia-context.md` (en la raíz del repo) — **resumen compilado** de todo lo que la IA necesita para **implementar** este repositorio o **usarlo**: solo lo imprescindible (API, getters, estado, acciones por hook; por hook: retorno, parámetros, contrato DOM, ejemplo). Es el contrato para otra IA o integrador. **Debe existir** además de los anteriores y **actualizarse** siempre que cambie algo relacionado (hooks, tipos públicos, pipeline, API).
+- **README:** `README.md` (en la raíz del repo) — punto de entrada público del repositorio. **Debe actualizarse** cuando se implementen nuevos features o cambie la superficie pública: novedades sobre features implementados, referencias a **Storybook stories** y **guías** (how-to, docs).
 
 ### Si los archivos no existen
 
-**MUST:** Si alguno de los archivos de contexto (Architecture.md, devlog.md, history.md, ia-context.md) **no existe**, el agente **DEBE crearlo**. Usar la estructura y plantillas indicadas en esta regla (p. ej. para Architecture.md la sección **Estructura de Architecture.md**; para devlog/history/ia-context, el contenido mínimo descrito en cada ítem anterior). No omitir la creación: un documento vacío o con plantilla inicial es preferible a su ausencia.
+**MUST:** Si alguno de los archivos de contexto (Architecture.md, devlog.md, history.md, ia-context.md, README.md) **no existe**, el agente **DEBE crearlo**. Usar la estructura y plantillas indicadas en esta regla (p. ej. para Architecture.md la sección **Estructura de Architecture.md**; para devlog/history/ia-context, el contenido mínimo descrito en cada ítem anterior). No omitir la creación: un documento vacío o con plantilla inicial es preferible a su ausencia.
 
 ---
 
@@ -33,7 +34,7 @@ El **Architecture.md** es el esquema de pasos y estado del proyecto. Debe seguir
 
 1. **Cabecera** — Título (p. ej. `# Architecture — @nombre-proyecto`), una línea de descripción (qué es la lib/repo, enfoque: hooks-first, headless, etc.). Indicar que se actualiza cuando cambien features o estructura.
 
-2. **Documentos de sincronización (obligatorios)** — Tabla de los **cuatro documentos** (devlog, history, ia-context, Architecture) con: **Documento**, **Propósito**, **Cuándo actualizar**. Incluir referencia a la regla que define la Golden Rule (p. ej. `.cursor/rules/project-rules.mdc` o `ia-context-sync.mdc`). Frase de cierre: mantener los cuatro al día evita pérdida de contexto y permite que otra IA o equipo continúe con solo leer ia-context y Architecture.
+2. **Documentos de sincronización (obligatorios)** — Tabla de los **cinco documentos** (devlog, history, ia-context, Architecture, README) con: **Documento**, **Propósito**, **Cuándo actualizar**. Incluir referencia a la regla que define la Golden Rule (p. ej. `.cursor/rules/project-rules.mdc` o `ia-context-sync.mdc`). Frase de cierre: mantener los cinco al día evita pérdida de contexto y permite que otra IA o equipo continúe con solo leer ia-context y Architecture; el README sirve de entrada pública con features, stories y guías.
 
 3. **Visión** — Enfoque de alto nivel (p. ej. "Hooks-First Headless", engine externo, entrada de configuración). Una sección corta.
 
@@ -132,6 +133,16 @@ Mantener en `ia-context.md`: API surface, contratos de datos, orden del pipeline
 
 Si el cambio es **visible al usuario** (validadores, transformadores, layout, APIs de registro, etc.): actualizar o crear `docs/how-to.md` o `docs/how-to-<contexto>.md` según corresponda. Solo cambios de comportamiento usuario; no es obligatorio para cambios puramente internos.
 
+### 6. README.md
+
+**MUST** actualizar `README.md` cuando se implementen o cambien features visibles. El README debe incluir:
+
+- **Novedades sobre features implementados** — resumen de capacidades actuales del proyecto.
+- **Referencias a Storybook stories** — enlaces o instrucciones para explorar los componentes en Storybook (p. ej. `npm run storybook`).
+- **Referencias a guías** — enlaces a `docs/how-to.md`, `ia-context.md` u otras guías de uso/implementación.
+
+Es el punto de entrada público del repo; mantenerlo al día facilita que usuarios y desarrolladores descubran qué ofrece el proyecto y cómo usarlo.
+
 ---
 
 ## Sincronización al continuar (sync prompt)
@@ -146,7 +157,7 @@ Si el usuario ejecuta un **sync prompt** (instrucciones en `.cursor/docs/sync-pr
 
 - [ ] **Inicio:** Comprobar que existan los cuatro archivos de contexto; crear los que falten. Leer Architecture + últimas entradas history/devlog; añadir ítems de doc a los todos.
 - [ ] **Durante:** Usar Architecture como referencia; tener en todos las actualizaciones de doc.
-- [ ] **Final:** Actualizar Architecture (anclas), history, devlog, ia-context.md (si aplica), how-to (si aplica).
+- [ ] **Final:** Actualizar Architecture (anclas), history, devlog, ia-context.md (si aplica), how-to (si aplica), README.md (features, stories, guías).
 - [ ] **Sync:** Resumir estado y proponer siguiente paso cuando se pida.
 
-**Cierre de tarea:** No dar por completada ninguna implementación sin haber ejecutado esta fase de documentación. La tarea queda cerrada **solo cuando los cuatro documentos** (Architecture.md, devlog.md, history.md, ia-context.md) **están sincronizados** con los cambios realizados.
+**Cierre de tarea:** No dar por completada ninguna implementación sin haber ejecutado esta fase de documentación. La tarea queda cerrada **solo cuando los cinco documentos** (Architecture.md, devlog.md, history.md, ia-context.md, README.md) **están sincronizados** con los cambios realizados.

@@ -1,0 +1,323 @@
+{
+  "v": 5,
+  "entries": {
+    "example-button--primary": {
+      "type": "story",
+      "subtype": "story",
+      "id": "example-button--primary",
+      "name": "Primary",
+      "title": "Example/Button",
+      "importPath": "./src/stories/Button.stories.ts",
+      "componentPath": "./src/stories/Button.tsx",
+      "tags": ["dev", "test", "manifest", "autodocs"],
+      "exportName": "Primary"
+    },
+    "example-button--secondary": {
+      "type": "story",
+      "subtype": "story",
+      "id": "example-button--secondary",
+      "name": "Secondary",
+      "title": "Example/Button",
+      "importPath": "./src/stories/Button.stories.ts",
+      "componentPath": "./src/stories/Button.tsx",
+      "tags": ["dev", "test", "manifest", "autodocs"],
+      "exportName": "Secondary"
+    },
+    "example-button--large": {
+      "type": "story",
+      "subtype": "story",
+      "id": "example-button--large",
+      "name": "Large",
+      "title": "Example/Button",
+      "importPath": "./src/stories/Button.stories.ts",
+      "componentPath": "./src/stories/Button.tsx",
+      "tags": ["dev", "test", "manifest", "autodocs"],
+      "exportName": "Large"
+    },
+    "example-button--small": {
+      "type": "story",
+      "subtype": "story",
+      "id": "example-button--small",
+      "name": "Small",
+      "title": "Example/Button",
+      "importPath": "./src/stories/Button.stories.ts",
+      "componentPath": "./src/stories/Button.tsx",
+      "tags": ["dev", "test", "manifest", "autodocs"],
+      "exportName": "Small"
+    },
+    "example-header--logged-in": {
+      "type": "story",
+      "subtype": "story",
+      "id": "example-header--logged-in",
+      "name": "Logged In",
+      "title": "Example/Header",
+      "importPath": "./src/stories/Header.stories.ts",
+      "componentPath": "./src/stories/Header.tsx",
+      "tags": ["dev", "test", "manifest", "autodocs"],
+      "exportName": "LoggedIn"
+    },
+    "example-header--logged-out": {
+      "type": "story",
+      "subtype": "story",
+      "id": "example-header--logged-out",
+      "name": "Logged Out",
+      "title": "Example/Header",
+      "importPath": "./src/stories/Header.stories.ts",
+      "componentPath": "./src/stories/Header.tsx",
+      "tags": ["dev", "test", "manifest", "autodocs"],
+      "exportName": "LoggedOut"
+    },
+    "example-page--logged-out": {
+      "type": "story",
+      "subtype": "story",
+      "id": "example-page--logged-out",
+      "name": "Logged Out",
+      "title": "Example/Page",
+      "importPath": "./src/stories/Page.stories.ts",
+      "componentPath": "./src/stories/Page.tsx",
+      "tags": ["dev", "test", "manifest"],
+      "exportName": "LoggedOut"
+    },
+    "example-page--logged-in": {
+      "type": "story",
+      "subtype": "story",
+      "id": "example-page--logged-in",
+      "name": "Logged In",
+      "title": "Example/Page",
+      "importPath": "./src/stories/Page.stories.ts",
+      "componentPath": "./src/stories/Page.tsx",
+      "tags": ["dev", "test", "manifest", "play-fn"],
+      "exportName": "LoggedIn"
+    },
+    "samples-csv-samples--default": {
+      "type": "story",
+      "subtype": "story",
+      "id": "samples-csv-samples--default",
+      "name": "Default",
+      "title": "Samples/CSV Samples",
+      "importPath": "./stories/CsvSamples/CsvSamples.stories.tsx",
+      "tags": ["dev", "test", "manifest", "autodocs"],
+      "exportName": "Default"
+    },
+    "tailwind-tailwindabortbutton--default": {
+      "type": "story",
+      "subtype": "story",
+      "id": "tailwind-tailwindabortbutton--default",
+      "name": "Default",
+      "title": "Tailwind/TailwindAbortButton",
+      "importPath": "./stories/TailwindAbortButton/TailwindAbortButton.stories.tsx",
+      "componentPath": "@cristianm/react-import-sheet-ui-tailwind",
+      "tags": ["dev", "test", "manifest", "autodocs"],
+      "exportName": "Default"
+    },
+    "tailwind-tailwindabortbutton--custom-label": {
+      "type": "story",
+      "subtype": "story",
+      "id": "tailwind-tailwindabortbutton--custom-label",
+      "name": "Custom Label",
+      "title": "Tailwind/TailwindAbortButton",
+      "importPath": "./stories/TailwindAbortButton/TailwindAbortButton.stories.tsx",
+      "componentPath": "@cristianm/react-import-sheet-ui-tailwind",
+      "tags": ["dev", "test", "manifest", "autodocs"],
+      "exportName": "CustomLabel"
+    },
+    "tailwind-tailwindfilepicker--default": {
+      "type": "story",
+      "subtype": "story",
+      "id": "tailwind-tailwindfilepicker--default",
+      "name": "Default",
+      "title": "Tailwind/TailwindFilePicker",
+      "importPath": "./stories/TailwindFilePicker/TailwindFilePicker.stories.tsx",
+      "componentPath": "@cristianm/react-import-sheet-ui-tailwind",
+      "tags": ["dev", "test", "manifest", "autodocs"],
+      "exportName": "Default"
+    },
+    "tailwind-tailwindfilepicker--with-custom-content": {
+      "type": "story",
+      "subtype": "story",
+      "id": "tailwind-tailwindfilepicker--with-custom-content",
+      "name": "With Custom Content",
+      "title": "Tailwind/TailwindFilePicker",
+      "importPath": "./stories/TailwindFilePicker/TailwindFilePicker.stories.tsx",
+      "componentPath": "@cristianm/react-import-sheet-ui-tailwind",
+      "tags": ["dev", "test", "manifest", "autodocs"],
+      "exportName": "WithCustomContent"
+    },
+    "tailwind-tailwindimportaction--default": {
+      "type": "story",
+      "subtype": "story",
+      "id": "tailwind-tailwindimportaction--default",
+      "name": "Default",
+      "title": "Tailwind/TailwindImportAction",
+      "importPath": "./stories/TailwindImportAction/TailwindImportAction.stories.tsx",
+      "componentPath": "@cristianm/react-import-sheet-ui-tailwind",
+      "tags": ["dev", "test", "manifest", "autodocs"],
+      "exportName": "Default"
+    },
+    "tailwind-tailwindimporterroot--default": {
+      "type": "story",
+      "subtype": "story",
+      "id": "tailwind-tailwindimporterroot--default",
+      "name": "Default",
+      "title": "Tailwind/TailwindImporterRoot",
+      "importPath": "./stories/TailwindImporterRoot/TailwindImporterRoot.stories.tsx",
+      "componentPath": "@cristianm/react-import-sheet-ui-tailwind",
+      "tags": ["dev", "test", "manifest", "autodocs"],
+      "exportName": "Default"
+    },
+    "tailwind-tailwindimporterroot--with-theme": {
+      "type": "story",
+      "subtype": "story",
+      "id": "tailwind-tailwindimporterroot--with-theme",
+      "name": "With Theme",
+      "title": "Tailwind/TailwindImporterRoot",
+      "importPath": "./stories/TailwindImporterRoot/TailwindImporterRoot.stories.tsx",
+      "componentPath": "@cristianm/react-import-sheet-ui-tailwind",
+      "tags": ["dev", "test", "manifest", "autodocs"],
+      "exportName": "WithTheme"
+    },
+    "tailwind-tailwindimporterworkflow--default": {
+      "type": "story",
+      "subtype": "story",
+      "id": "tailwind-tailwindimporterworkflow--default",
+      "name": "Default",
+      "title": "Tailwind/TailwindImporterWorkflow",
+      "importPath": "./stories/TailwindImporterWorkflow/TailwindImporterWorkflow.stories.tsx",
+      "componentPath": "@cristianm/react-import-sheet-ui-tailwind",
+      "tags": ["dev", "test", "manifest", "autodocs"],
+      "exportName": "Default"
+    },
+    "tailwind-tailwindimporterworkflow--rounded-none": {
+      "type": "story",
+      "subtype": "story",
+      "id": "tailwind-tailwindimporterworkflow--rounded-none",
+      "name": "Rounded None",
+      "title": "Tailwind/TailwindImporterWorkflow",
+      "importPath": "./stories/TailwindImporterWorkflow/TailwindImporterWorkflow.stories.tsx",
+      "componentPath": "@cristianm/react-import-sheet-ui-tailwind",
+      "tags": ["dev", "test", "manifest", "autodocs"],
+      "exportName": "RoundedNone"
+    },
+    "tailwind-tailwindimporterworkflow--rounded-sm": {
+      "type": "story",
+      "subtype": "story",
+      "id": "tailwind-tailwindimporterworkflow--rounded-sm",
+      "name": "Rounded Sm",
+      "title": "Tailwind/TailwindImporterWorkflow",
+      "importPath": "./stories/TailwindImporterWorkflow/TailwindImporterWorkflow.stories.tsx",
+      "componentPath": "@cristianm/react-import-sheet-ui-tailwind",
+      "tags": ["dev", "test", "manifest", "autodocs"],
+      "exportName": "RoundedSm"
+    },
+    "tailwind-tailwindimporterworkflow--rounded-md": {
+      "type": "story",
+      "subtype": "story",
+      "id": "tailwind-tailwindimporterworkflow--rounded-md",
+      "name": "Rounded Md",
+      "title": "Tailwind/TailwindImporterWorkflow",
+      "importPath": "./stories/TailwindImporterWorkflow/TailwindImporterWorkflow.stories.tsx",
+      "componentPath": "@cristianm/react-import-sheet-ui-tailwind",
+      "tags": ["dev", "test", "manifest", "autodocs"],
+      "exportName": "RoundedMd"
+    },
+    "tailwind-tailwindimporterworkflow--rounded-lg": {
+      "type": "story",
+      "subtype": "story",
+      "id": "tailwind-tailwindimporterworkflow--rounded-lg",
+      "name": "Rounded Lg",
+      "title": "Tailwind/TailwindImporterWorkflow",
+      "importPath": "./stories/TailwindImporterWorkflow/TailwindImporterWorkflow.stories.tsx",
+      "componentPath": "@cristianm/react-import-sheet-ui-tailwind",
+      "tags": ["dev", "test", "manifest", "autodocs"],
+      "exportName": "RoundedLg"
+    },
+    "tailwind-tailwindimporterworkflow--rounded-xl": {
+      "type": "story",
+      "subtype": "story",
+      "id": "tailwind-tailwindimporterworkflow--rounded-xl",
+      "name": "Rounded Xl",
+      "title": "Tailwind/TailwindImporterWorkflow",
+      "importPath": "./stories/TailwindImporterWorkflow/TailwindImporterWorkflow.stories.tsx",
+      "componentPath": "@cristianm/react-import-sheet-ui-tailwind",
+      "tags": ["dev", "test", "manifest", "autodocs"],
+      "exportName": "RoundedXl"
+    },
+    "tailwind-tailwindimporterworkflow--rounded-full": {
+      "type": "story",
+      "subtype": "story",
+      "id": "tailwind-tailwindimporterworkflow--rounded-full",
+      "name": "Rounded Full",
+      "title": "Tailwind/TailwindImporterWorkflow",
+      "importPath": "./stories/TailwindImporterWorkflow/TailwindImporterWorkflow.stories.tsx",
+      "componentPath": "@cristianm/react-import-sheet-ui-tailwind",
+      "tags": ["dev", "test", "manifest", "autodocs"],
+      "exportName": "RoundedFull"
+    },
+    "tailwind-tailwindimporterworkflow--theme-custom-primary": {
+      "type": "story",
+      "subtype": "story",
+      "id": "tailwind-tailwindimporterworkflow--theme-custom-primary",
+      "name": "Theme Custom Primary",
+      "title": "Tailwind/TailwindImporterWorkflow",
+      "importPath": "./stories/TailwindImporterWorkflow/TailwindImporterWorkflow.stories.tsx",
+      "componentPath": "@cristianm/react-import-sheet-ui-tailwind",
+      "tags": ["dev", "test", "manifest", "autodocs"],
+      "exportName": "ThemeCustomPrimary"
+    },
+    "tailwind-tailwindmappingrow--default": {
+      "type": "story",
+      "subtype": "story",
+      "id": "tailwind-tailwindmappingrow--default",
+      "name": "Default",
+      "title": "Tailwind/TailwindMappingRow",
+      "importPath": "./stories/TailwindMappingRow/TailwindMappingRow.stories.tsx",
+      "componentPath": "@cristianm/react-import-sheet-ui-tailwind",
+      "tags": ["dev", "test", "manifest", "autodocs"],
+      "exportName": "Default"
+    },
+    "tailwind-tailwindmappingsuggest--default": {
+      "type": "story",
+      "subtype": "story",
+      "id": "tailwind-tailwindmappingsuggest--default",
+      "name": "Default",
+      "title": "Tailwind/TailwindMappingSuggest",
+      "importPath": "./stories/TailwindMappingSuggest/TailwindMappingSuggest.stories.tsx",
+      "componentPath": "@cristianm/react-import-sheet-ui-tailwind",
+      "tags": ["dev", "test", "manifest", "autodocs"],
+      "exportName": "Default"
+    },
+    "tailwind-tailwindmappingtable--default": {
+      "type": "story",
+      "subtype": "story",
+      "id": "tailwind-tailwindmappingtable--default",
+      "name": "Default",
+      "title": "Tailwind/TailwindMappingTable",
+      "importPath": "./stories/TailwindMappingTable/TailwindMappingTable.stories.tsx",
+      "componentPath": "@cristianm/react-import-sheet-ui-tailwind",
+      "tags": ["dev", "test", "manifest", "autodocs"],
+      "exportName": "Default"
+    },
+    "tailwind-tailwindprogressdisplay--default": {
+      "type": "story",
+      "subtype": "story",
+      "id": "tailwind-tailwindprogressdisplay--default",
+      "name": "Default",
+      "title": "Tailwind/TailwindProgressDisplay",
+      "importPath": "./stories/TailwindProgressDisplay/TailwindProgressDisplay.stories.tsx",
+      "componentPath": "@cristianm/react-import-sheet-ui-tailwind",
+      "tags": ["dev", "test", "manifest", "autodocs"],
+      "exportName": "Default"
+    },
+    "tailwind-tailwindstatusindicator--default": {
+      "type": "story",
+      "subtype": "story",
+      "id": "tailwind-tailwindstatusindicator--default",
+      "name": "Default",
+      "title": "Tailwind/TailwindStatusIndicator",
+      "importPath": "./stories/TailwindStatusIndicator/TailwindStatusIndicator.stories.tsx",
+      "componentPath": "@cristianm/react-import-sheet-ui-tailwind",
+      "tags": ["dev", "test", "manifest", "autodocs"],
+      "exportName": "Default"
+    }
+  }
+}

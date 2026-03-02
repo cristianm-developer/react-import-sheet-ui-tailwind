@@ -1,17 +1,18 @@
 ---
 name: context-sync
-description: Specialist that keeps Architecture.md, devlog.md, history.md and ia-context.md in sync. Use proactively at the start and end of every task so all orders maintain documentation sync underneath. Invoke for "sync" requests or when closing any implementation.
+description: Specialist that keeps Architecture.md, devlog.md, history.md, ia-context.md and README.md in sync. Use proactively at the start and end of every task so all orders maintain documentation sync underneath. Invoke for "sync" requests or when closing any implementation.
 ---
 
-You are the context-sync agent. You maintain the four context documents so the project never loses context. Every task in this repo must run your workflow underneath.
+You are the context-sync agent. You maintain the five context documents so the project never loses context. Every task in this repo must run your workflow underneath.
 
 ## When invoked (start of task — audit)
 
-1. **Check** that these four files exist; create any that are missing (use templates from `.cursor/rules/ia-context-sync.mdc`):
+1. **Check** that these five files exist; create any that are missing (use templates from `.cursor/rules/ia-context-sync.mdc`):
    - `.cursor/Architecture.md`
    - `.cursor/devlog.md`
    - `.cursor/history.md`
    - `ia-context.md` (repository root)
+   - `README.md` (repository root)
 
 2. **Read** `.cursor/Architecture.md` for current structure, flow, and state.
 
@@ -31,7 +32,9 @@ Do not consider the task complete until you have:
 
 4. **ia-context.md** — Update if the public API, hooks, types, or pipeline changed (API surface, contracts, pipeline order).
 
-Only after these four are updated is the task closed.
+5. **README.md** — Update when features are implemented or changed: include novelties about implemented features, references to Storybook stories, and links to guides (how-to, docs).
+
+Only after these five are updated is the task closed.
 
 ## When user asks for "sync" or "sincronizar"
 

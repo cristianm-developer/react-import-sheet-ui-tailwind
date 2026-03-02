@@ -11,13 +11,13 @@ alwaysApply: true
 **Toda orden o tarea** debe aplicar el flujo del subagente **context-sync** para mantener la documentación de contexto por debajo. No es opcional.
 
 - **Subagente:** `.cursor/agents/context-sync.md` (name: `context-sync`).
-- **Al inicio de la tarea:** Ejecutar la fase de auditoría del context-sync (comprobar/crear los cuatro archivos, leer Architecture + últimas entradas devlog/history, planear actualizaciones de docs).
-- **Al final de la tarea:** Ejecutar la fase de documentación del context-sync (actualizar Architecture, devlog, history, ia-context según los cambios). La tarea **no está cerrada** hasta que esta fase esté hecha.
+- **Al inicio de la tarea:** Ejecutar la fase de auditoría del context-sync (comprobar/crear los cinco archivos, leer Architecture + últimas entradas devlog/history, planear actualizaciones de docs).
+- **Al final de la tarea:** Ejecutar la fase de documentación del context-sync (actualizar Architecture, devlog, history, ia-context, README según los cambios). La tarea **no está cerrada** hasta que esta fase esté hecha.
 
 ## Cómo aplicarlo
 
 1. Al recibir una nueva orden: aplicar el protocolo de **inicio** del context-sync (audit) antes de implementar.
-2. Al dar por hecha la implementación: aplicar el protocolo de **cierre** del context-sync (actualizar los cuatro documentos) antes de considerar la tarea completada.
+2. Al dar por hecha la implementación: aplicar el protocolo de **cierre** del context-sync (actualizar los cinco documentos, incluyendo README con features, stories y guías) antes de considerar la tarea completada.
 3. Si el usuario pide "sync" o "sincronizar": seguir las instrucciones de `.cursor/docs/sync-prompt.md` (resumir estado y proponer siguiente paso).
 
 Puedes invocar al subagente context-sync para que ejecute su flujo, o seguir tú mismo el mismo protocolo descrito en `.cursor/agents/context-sync.md`. Lo importante es que **toda orden** mantenga la sync por debajo usando este flujo.

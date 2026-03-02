@@ -29,7 +29,7 @@ La estructura de código sigue **src/components**, **src/hooks** y **src/shared*
 
 ## Naturaleza del wrapper
 
-Esta librería **no implementa lógica de negocio** ni nuevos hooks de importación. Su rol es:
+Esta librería **no implementa lógica de negocio** (headless) ni reimplementa los hooks core de importación de la Raw. Su rol es:
 
 | Qué hace | Qué no hace |
 |----------|-------------|
@@ -39,6 +39,8 @@ Esta librería **no implementa lógica de negocio** ni nuevos hooks de importaci
 | Ofrece un **orquestador pre-diseñado** opcional (vistas idle → mapping → process → result → error) | No obliga a usar ese orquestador; el usuario puede montar el suyo |
 
 Todo lo que existe en el [ai-context de la Raw](https://github.com/cristianm-developer/react-import-sheet-ui-raw/blob/main/ai-context.md) (hooks, wrappers, RawImporterRoot, RawStatusGuard, RawImporterWorkflow, etc.) es la **única fuente de verdad** para comportamiento y datos. Esta lib solo **viste** esos elementos con Tailwind.
+
+**Excepción permitida (DX / orquestación):** se pueden añadir hooks de **conveniencia** (aditivos) que no cambien contratos ni reimplementen lógica, por ejemplo `useAutoConvert()` para disparar `convert()` automáticamente en workflows custom (ver sección "Orquestador propio").
 
 ---
 
@@ -111,6 +113,8 @@ Así, el usuario puede: (1) definir una vez `rounded` y `theme` en el workflow y
 
 El usuario importa los componentes Tailwind que exponemos (por ejemplo `TailwindImporterRoot`, `TailwindFilePicker`, `TailwindMappingTable`, …) y los compone en su propio árbol, usando **useStatusView** (o el equivalente expuesto) para decidir qué vista mostrar. Todos los componentes y features de la Raw siguen disponibles; el usuario tiene control total del layout y del flujo visual.
 
+**Nota importante:** en un workflow custom, tras `processFile()` hay que disparar `convert()` para entrar en mapping (`convertResult`) o continuar a process/result (`convertedSheet`). Para ello: usar `useAutoConvert()` (hook público de conveniencia) o llamar `useConvert().convert(...)` manualmente.
+
 ### Orquestador pre-diseñado
 
 Ofreceremos un **orquestador ya armado** (por ejemplo `TailwindImporterWorkflow` o nombre análogo) que:
@@ -139,17 +143,22 @@ El **punto de entrada** de la librería (por ejemplo `src/index.ts`) exportará 
 
 ## Checklist de ejecución (Step 2)
 
-- [ ] 1. Definir dependencia en package.json: `@cristianm/react-import-sheet-ui-raw` (y si aplica headless).
-- [ ] 2. Crear estructura de carpetas: `src/components`, `src/hooks`, `src/shared`.
-- [ ] 3. Añadir utilidad de clases en `src/shared` (ej. `cn`) y reexports de tipos necesarios.
-- [ ] 4. Definir contrato de **theme** (rounded, colores: primary, secondary, tertiary, red, green, warning) y mecanismo de propagación (contexto o props); tipos en `src/shared` si aplica.
-- [ ] 5. Implementar componentes wrapper por bloque (Root, FilePicker, Mapping, Progress, Result, etc.) en `src/components`, aplicando Tailwind, respetando theme/rounded (por contexto o prop opcional) y pasando `className`/`style`.
-- [ ] 6. Exponer hooks de conveniencia en `src/hooks` si aplica (reexports o wrappers mínimos).
-- [ ] 7. Implementar orquestador pre-diseñado en `src/components` (todas las vistas y features funcionando) con props `rounded` y `theme` que propaguen a todos los hijos.
-- [ ] 8. Exportar desde `src/index.ts`: componentes, hooks, orquestador, tipos de theme si son públicos; actualizar `package.json` exports si hace falta.
-- [ ] 9. Documentar en README y/o ia-context: uso con orquestador propio vs orquestador pre-diseñado; parámetros `rounded` y `theme` (primary, secondary, tertiary, red, green, warning); extensión con clases propias.
-- [ ] 10. Añadir stories (Storybook) para componentes clave y para el orquestador (incl. variantes de rounded y theme); enlazar desde este doc si aplica.
-- [ ] 11. Actualizar Architecture.md, devlog.md, history.md e ia-context.md según las reglas de sincronización.
+- [x] 1. Definir dependencia en package.json: `@cristianm/react-import-sheet-ui-raw` (y si aplica headless).
+- [x] 2. Crear estructura de carpetas: `src/components`, `src/hooks`, `src/shared`.
+- [x] 3. Añadir utilidad de clases en `src/shared` (ej. `cn`) y reexports de tipos necesarios.
+- [x] 4. Definir contrato de **theme** (rounded, colores: primary, secondary, tertiary, red, green, warning) y mecanismo de propagación (contexto o props); tipos en `src/shared` si aplica.
+- [x] 5. Implementar componentes wrapper por bloque (Root, FilePicker, Mapping, Progress, Result, etc.) en `src/components`, aplicando Tailwind, respetando theme/rounded (por contexto o prop opcional) y pasando `className`/`style`.
+- [x] 6. Exponer hooks de conveniencia en `src/hooks` si aplica (reexports o wrappers mínimos).
+- [x] 7. Implementar orquestador pre-diseñado en `src/components` (todas las vistas y features funcionando) con props `rounded` y `theme` que propaguen a todos los hijos.
+- [x] 8. Exportar desde `src/index.ts`: componentes, hooks, orquestador, tipos de theme si son públicos; actualizar `package.json` exports si hace falta.
+- [x] 9. Documentar en README y/o ia-context: uso con orquestador propio vs orquestador pre-diseñado; parámetros `rounded` y `theme` (primary, secondary, tertiary, red, green, warning); extensión con clases propias.
+- [x] 10. Añadir stories (Storybook) para componentes clave y para el orquestador (incl. variantes de rounded y theme); enlazar desde este doc si aplica.
+- [x] 11. Actualizar Architecture.md, devlog.md, history.md e ia-context.md según las reglas de sincronización.
+
+Notas de stories (DX):
+
+- Además de los stories por componente, existe `Samples/CSV Samples` para descargar fixtures CSV usados en los escenarios (mapping/extras/missing/invalid/many/empty).
+- Helpers de stories (`LoadSampleButton`, `PhaseGate`) usan samples por escenario (`stories/_fixtures/samples.ts`).
 
 ---
 
@@ -168,8 +177,8 @@ El **punto de entrada** de la librería (por ejemplo `src/index.ts`) exportará 
 
 | Paso | Descripción | Estado |
 |------|-------------|--------|
-| Step 1 | Configuración del proyecto | Pendiente / En curso |
-| Step 2 | Wrapper Tailwind y orquestador (este documento) | Pendiente |
+| Step 1 | Configuración del proyecto | Completado |
+| Step 2 | Wrapper Tailwind y orquestador (este documento) | Completado |
 
 Al completar este step, actualizar la tabla **Construction Steps** y **Estado actual** en `Architecture.md`, y las entradas en `devlog.md` e `ia-context.md`.
 

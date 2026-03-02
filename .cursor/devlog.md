@@ -65,3 +65,37 @@ Diario cronológico del proyecto. Entrada: `### YYYY-MM-DD`, qué se hizo, archi
 - **Qué:** **@cristianm/react-import-sheet-ui-raw** integrado como dependencia del proyecto. Esta lib (Tailwind) es wrapper sobre la Raw: componentes, hooks y API se consumen desde ese paquete. Referencia canónica en `.cursor/rules/implementation-reference-repos.mdc`.
 - **Archivos:** `package.json` (dependencia añadida). Documentación actualizada: Architecture (Dependencias / Contrato externo, Estado actual), devlog, history, ia-context.
 - **Notas:** Para implementar Step 2, importar desde `@cristianm/react-import-sheet-ui-raw` y aplicar estilos Tailwind; consultar ai-context y Architecture del repo Raw.
+
+### 2025-03-02
+
+- **Qué:** Subpath exports y stories por componente. Para workflows propios: exportar componentes, hooks y shared por separado (`/components`, `/hooks`, `/shared`). Stories para cada componente: TailwindMappingTable, TailwindMappingRow, TailwindMappingSuggest, TailwindImportAction, TailwindProgressDisplay, TailwindStatusIndicator, TailwindAbortButton. Helpers LoadSampleButton y PhaseGate para stories que requieren fase mapping/process. useImporter reexportado en hooks.
+- **Archivos:** `tsup.config.ts` (múltiples entries), `package.json` (exports), `stories/_helpers/`, `stories/TailwindMappingTable/`, `TailwindMappingRow/`, `TailwindMappingSuggest/`, `TailwindImportAction/`, `TailwindProgressDisplay/`, `TailwindStatusIndicator/`, `TailwindAbortButton/`, `.storybook/main.ts` (alias subpaths), README, ia-context.
+- **Notas:** Usuario puede importar solo lo necesario: `import { TailwindFilePicker } from "@cristianm/react-import-sheet-ui-tailwind/components"`.
+
+- **Qué:** Creación de Storybook stories para componentes Tailwind: TailwindImporterWorkflow (flujo completo, variantes rounded none/sm/md/lg/xl/full, theme custom primary), TailwindFilePicker (standalone dentro de Root, Default y WithCustomContent), TailwindImporterRoot (minimal wrapper con Default y WithTheme). Layout demo: name, email, age. Import desde `@cristianm/react-import-sheet-ui-tailwind`; alias viteFinal en `.storybook/main.ts` para resolver el paquete a src en desarrollo.
+- **Archivos:** `stories/TailwindImporterWorkflow/TailwindImporterWorkflow.stories.tsx`, `stories/TailwindFilePicker/TailwindFilePicker.stories.tsx`, `stories/TailwindImporterRoot/TailwindImporterRoot.stories.tsx`, `.storybook/main.ts` (viteFinal + alias).
+- **Notas:** build-storybook exitoso; ui-root preconstruido como dependencia.
+
+- **Qué:** **Step 2 ejecutado.** Wrapper Tailwind sobre react-import-sheet-ui-raw: estructura `src/components`, `src/hooks`, `src/shared`; componentes Tailwind (Root, FilePicker, Mapping, Progress, Abort, Workflow); theme (rounded, colors); orquestador TailwindImporterWorkflow; stories para TailwindImporterWorkflow, TailwindFilePicker, TailwindImporterRoot; dependencia `@cristianm/react-import-sheet-ui-raw` (file:../react-import-sheet-ui-root).
+- **Archivos:** `src/components/*`, `src/hooks/*`, `src/shared/*`, `src/index.ts`, `stories/*`, `package.json`.
+- **Notas:** Step 2 completado según step-02; componentes envuelven Raw; theme vía ImporterThemeProvider; orquestador pre-diseñado TailwindImporterWorkflow.
+
+### 2026-03-02
+
+- **Qué:** Fix de progresión de fases: `TailwindImporterWorkflow` auto-dispara headless `convert()` tras `processFile()` para habilitar mapping (`convertResult`) o continuar a process/result (`convertedSheet`). Añadido hook público `useAutoConvert()` para workflows custom. Añadidos fixtures CSV y story utilitaria para descargarlos (`Samples/CSV Samples`), más botones de escenario en el story del workflow y helpers actualizados para samples por escenario. Demo layout de stories ampliado con sanitizers/validators/transformations.
+- **Archivos:** `src/components/TailwindImporterWorkflow/TailwindImporterWorkflow.tsx`, `src/hooks/useAutoConvert.ts`, `src/hooks/index.ts`, `src/index.ts`, `stories/CsvSamples/CsvSamples.stories.tsx`, `stories/_fixtures/samples.ts`, `stories/_helpers/LoadSampleButton.tsx`, `stories/_helpers/PhaseGate.tsx`, `stories/_helpers/layout.ts`, `stories/TailwindImporterWorkflow/TailwindImporterWorkflow.stories.tsx`.
+- **Notas:** Documentación sincronizada: `.cursor/Architecture.md`, `.cursor/devlog.md`, `.cursor/history.md`, `ia-context.md`, `README.md`, y Step 2 (`.cursor/docs/construction-steps/step-02-wrapper-tailwind-orquestador.md`).
+
+- **Qué:** Fix TS2686 en Storybook/stories: eliminar referencias al namespace `React.*` en tipos de componentes y helpers de stories; asegurar que `stories/` esté dentro del proyecto TypeScript (usa `jsx: react-jsx`) para que VSCode no pida `import React` en cada story. Ajuste de `vite.config.ts` para tipado de `test` (Vitest) usando `defineConfig` desde `vitest/config`.
+- **Archivos:** `tsconfig.json`, `vite.config.ts`, `stories/_helpers/PhaseGate.tsx`, `stories/_helpers/LoadSampleButton.tsx`, `stories/_helpers/layout.ts`, `stories/TailwindImporterRoot/TailwindImporterRoot.stories.tsx`, `stories/TailwindFilePicker/TailwindFilePicker.stories.tsx`, `src/components/*/types.ts`.
+- **Notas:** Typecheck OK (`tsc -p tsconfig.json --noEmit`). Si el error persistía en el editor, reiniciar el TS Server para que re-cargue el `tsconfig.json`.
+
+- **Qué:** Añadido `console.log` temporal en `TailwindFilePicker` para inspeccionar el objeto `state` del `RawFilePicker` durante debugging; no cambia la API pública ni el comportamiento funcional del componente.
+- **Archivos:** `src/components/TailwindFilePicker/TailwindFilePicker.tsx`.
+- **Notas:** Ayuda de depuración puntual; puede eliminarse cuando ya no sea necesaria la inspección detallada del estado.
+
+### 2025-03-02
+
+- **Qué:** Story FullImplementation creada: espejo del Raw FullImplementation con RawErrorBoundary, TailwindImporterRoot, TailwindImporterWorkflow, panel de progreso por fase, botones de descarga de CSV samples y controles completos (fuzzyMatch, editingEnabled, stages, autoApplyMappingWhenMismatchesAtMost, showErrorWhenMismatchesAbove, cellErrorPlacement, onSubmit). Fix decorator TailwindImporterWorkflow: `(Story) => <Story />` (Storybook pasa args por contexto). Eliminado debug `console.log` de TailwindFilePicker.
+- **Archivos:** `stories/FullImplementation/FullImplementation.stories.tsx`, `stories/TailwindImporterWorkflow/TailwindImporterWorkflow.stories.tsx`, `src/components/TailwindFilePicker/TailwindFilePicker.tsx`.
+- **Notas:** FullImplementation permite probar el flujo completo con controles interactivos en Storybook; RawErrorBoundary captura errores de renderizado.

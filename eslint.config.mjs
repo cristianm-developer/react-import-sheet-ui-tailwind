@@ -15,6 +15,7 @@ export default defineConfig(
     ignores: [
       "dist/**",
       "node_modules/**",
+      "storybook-static/**",
       "*.config.js",
       "*.config.mjs",
       "*.config.ts",
@@ -38,6 +39,7 @@ export default defineConfig(
     rules: {
       ...react.configs.recommended.rules,
       ...reactHooks.configs.recommended.rules,
+      "react/react-in-jsx-scope": "off", // React 17+ JSX transform
     },
   },
   prettierConfig

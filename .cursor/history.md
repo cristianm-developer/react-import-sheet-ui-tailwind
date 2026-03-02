@@ -113,3 +113,39 @@ Decisiones técnicas e implementación. Formato por entrada: título, fecha, est
 - **Contexto:** Esta lib (react-import-sheet-ui-tailwind) es un wrapper de estilos Tailwind sobre la UI Raw; se requiere consumir componentes, hooks y API desde el paquete ui-raw como dependencia.
 - **Decisión:** Añadir @cristianm/react-import-sheet-ui-raw como dependencia del proyecto (package.json). La implementación del Step 2 importa desde ese paquete y aplica Tailwind; la referencia canónica de API/contratos sigue en la regla implementation-reference-repos (ai-context y Architecture del repo Raw).
 - **Consecuencias:** Documentación actualizada (Architecture, devlog, history, ia-context); la IA y los desarrolladores deben usar la Raw como base y no reimplementar lógica.
+
+### Step 2 ejecutado — Wrapper Tailwind y orquestador implementados
+
+- **Título:** Step 2 ejecutado — Wrapper Tailwind y orquestador
+- **Fecha:** 2025-03-02
+- **Estado:** Aceptada
+- **Contexto:** Completar la implementación del wrapper Tailwind sobre react-import-sheet-ui-raw según step-02-wrapper-tailwind-orquestador.md.
+- **Decisión:** Implementar según step-02: componentes envuelven Raw; theme vía ImporterThemeProvider; orquestador propio o pre-diseñado (TailwindImporterWorkflow); estructura src/components, src/hooks, src/shared; estilos por parámetro (rounded, theme).
+- **Consecuencias:** Step 2 marcado como Completado; artefactos documentados en Architecture, devlog, ia-context, README; stories en stories/.
+
+### Auto-convert para progresión de fases (convert() auto-trigger)
+
+- **Título:** Auto-convert en TailwindImporterWorkflow + hook useAutoConvert para workflows custom
+- **Fecha:** 2026-03-02
+- **Estado:** Aceptada
+- **Contexto:** El headless requiere una llamada explícita a `convert()` tras `processFile()` para entrar en mapping (`convertResult`) o continuar a process/result (`convertedSheet`). En el wrapper Tailwind, esto causaba que el workflow se “quedara” sin progresión si `convert()` no se disparaba, especialmente en composiciones custom con componentes/hook sueltos.
+- **Decisión:** (1) Hacer que `TailwindImporterWorkflow` dispare `convert()` automáticamente con `useEffect` mientras no haya `convertResult` ni `convertedSheet` (usando `fuzzyMatch` desde `RootConfigContext`). (2) Exponer un hook público `useAutoConvert()` para que workflows custom (sin el orquestador pre-diseñado) puedan obtener el mismo comportamiento sin reimplementar la lógica.
+- **Consecuencias:** Progresión de fases consistente en el orquestador pre-diseñado; mejora de DX para workflows custom. Cambio aditivo (no rompe API); documentación/README actualizados para recomendar `useAutoConvert()` (o `useConvert().convert()` manual) en composiciones propias.
+
+### CSV fixtures + story de descarga (tooling de DX)
+
+- **Título:** Fixtures de CSV por escenarios + Storybook page para descargarlos
+- **Fecha:** 2026-03-02
+- **Estado:** Aceptada
+- **Contexto:** Necesidad de reproducir rápidamente escenarios comunes de importación (needs mapping, extra/missing columns, invalid data, many rows, empty data) para validar UI, mapping, validadores/sanitizers/transforms y comportamiento del workflow, sin depender de archivos externos.
+- **Decisión:** Añadir `stories/_fixtures/samples.ts` con `CSV_SAMPLES` y `SampleId`, y crear el story `stories/CsvSamples/CsvSamples.stories.tsx` (título `Samples/CSV Samples`) para descargar y previsualizar los CSVs. Actualizar el story del workflow con botones de escenarios que cargan el sample correspondiente (y ajustar helpers `LoadSampleButton`/`PhaseGate`).
+- **Consecuencias:** Mejor DX y QA manual en Storybook; escenarios repetibles y compartibles en el repo; documentación actualizada para descubrir los samples desde Storybook y reutilizarlos en stories futuras.
+
+### FullImplementation story (espejo del Raw)
+
+- **Título:** Story FullImplementation — implementación completa con RawErrorBoundary y controles
+- **Fecha:** 2025-03-02
+- **Estado:** Aceptada
+- **Contexto:** Necesidad de una story que muestre el flujo completo de importación con Tailwind, espejando la implementación de referencia del Raw (FullImplementation), para validar integración, controles y manejo de errores.
+- **Decisión:** Crear `stories/FullImplementation/FullImplementation.stories.tsx` con RawErrorBoundary, TailwindImporterRoot, TailwindImporterWorkflow, panel de progreso por fase, botones de descarga de CSV samples y controles completos (fuzzyMatch, editingEnabled, stages, autoApplyMappingWhenMismatchesAtMost, showErrorWhenMismatchesAbove, cellErrorPlacement, onSubmit). Corregir decorator de TailwindImporterWorkflow: usar `(Story) => <Story />` porque Storybook pasa args por contexto automáticamente.
+- **Consecuencias:** Story de referencia para implementación completa; RawErrorBoundary captura errores de renderizado; documentación actualizada (Architecture, devlog, ia-context, README).
